@@ -44,6 +44,19 @@ function parseLaps(text) {
 function sum(items) {
   return items.reduce((x, y) => x + y, 0);
 }
+function consistency(laps) {
+  const sorted = laps.map((l) => l.total).sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  const median =
+    sorted.length % 2
+      ? sorted[middle]
+      : Math.round((sorted[middle - 1] + sorted[middle]) / 2);
+  const spreads = laps[0].times.map((_, i) => {
+    const times = laps.map((l) => l.times[i]);
+    return Math.max(...times) - Math.min(...times);
+  });
+  return { median, range: sorted.at(-1) - sorted[0], spreads };
+}
 function analyze(laps) {
   const best = laps.reduce((a, b) => (a.total <= b.total ? a : b));
   const times = best.times.map((_, i) =>
@@ -64,4 +77,4 @@ function delta(t) {
   return (t > 0 ? "+" : "") + (t / 1000).toFixed(3);
 }
 if (typeof module !== "undefined")
-  module.exports = { parseLaps, analyze, stamp, delta };
+  module.exports = { parseLaps, analyze, stamp, delta, consistency };

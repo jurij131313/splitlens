@@ -237,6 +237,16 @@ textarea {
 #message {
   font-weight: 600;
 }
+footer a {
+  color: var(--accent);
+}
+#consistency {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+#variable {
+  font-size: clamp(23px, 2.4vw, 36px);
+}
 tr.fast {
   background: #20332e;
 }

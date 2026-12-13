@@ -4,6 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SplitLens · Sektorvergleich</title>
+    <meta
+      name="description"
+      content="Vergleiche Rundenzeiten und Sektoren im Browser. Analysiere Konstanz, Zeitverluste und deine Idealrunde direkt aus CSV-Daten."
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -84,6 +88,28 @@ lap,S1,S2,S3
         </div>
       </section>
       <section class="card" style="margin-top: 14px">
+        <div id="consistency">
+          <h2>Wie konstant fährst du?</h2>
+          <div class="grid">
+            <section>
+              <small>Median der Runden</small><strong id="median"></strong>
+            </section>
+            <section>
+              <small>Langsamste minus schnellste</small
+              ><strong id="spread"></strong>
+            </section>
+            <section>
+              <small>Größte Schwankung</small
+              ><strong id="variable" class="accent"></strong
+              ><small id="variation"></small>
+            </section>
+          </div>
+          <p>
+            Die Schwankung zeigt den Abstand zwischen der besten und
+            schlechtesten Zeit eines Sektors. Boxenstopps oder Dreher können die
+            Werte verzerren.
+          </p>
+        </div>
         <h2>Alle Runden</h2>
         <p>
           Grün markiert die jeweils schnellste Zeit. Die letzte Spalte zeigt den
@@ -97,7 +123,11 @@ lap,S1,S2,S3
         </div>
       </section>
       <footer>
-        SplitLens 1.0 · Lokale Auswertung · Die ideale Runde ist ein Rechenwert.
+        SplitLens 1.1 · Lokale Auswertung ·
+        <a href="https://github.com/jurij131313/splitlens/issues/new"
+          >Fehler melden</a
+        >
+        · <a href="https://github.com/jurij131313/splitlens">Quellcode</a>
       </footer>
     </main>
     <script src="model.js"></script>

@@ -5,6 +5,18 @@ function load(text, title) {
   try {
     laps = parseLaps(text);
     ({ best, ideal } = analyze(laps));
+    const stats = consistency(laps);
+    $("median").textContent = stamp(stats.median);
+    $("spread").textContent = (stats.range / 1000).toFixed(3) + " s";
+    const widest = Math.max(...stats.spreads);
+    $("variable").textContent =
+      widest === 0
+        ? "–"
+        : stats.spreads
+            .flatMap((v, i) => (v === widest ? ["S" + (i + 1)] : []))
+            .join(", ");
+    $("variation").textContent = (widest / 1000).toFixed(3) + " s Differenz";
+    $("consistency").hidden = laps.length < 2;
     $("status").textContent = title + " · " + laps.length + " Runden";
     $("message").textContent = "";
     $("input").value = text;
@@ -52,6 +64,7 @@ function load(text, title) {
 function compare() {
   const a = laps.find((l) => l.id === $("lap").value);
   const b = laps.find((l) => l.id === $("ref").value) ?? ideal;
+  if (!a) return;
   const diff = a.times.map((v, i) => v - b.times[i]),
     max = Math.max(...diff.map(Math.abs), 1),
     loss = Math.max(...diff);

@@ -1,6 +1,31 @@
 const test = require("node:test"),
   assert = require("node:assert/strict");
 const { parseLaps, analyze, stamp, delta } = require("./model");
+const { consistency } = require("./model");
+test("odd lap count uses numeric median and independent sector ranges", () => {
+  const laps = parseLaps("lap,S1,S2\n1,9,3\n2,1,1\n3,2,2");
+  assert.deepEqual(consistency(laps), {
+    median: 4000,
+    range: 10000,
+    spreads: [8000, 2000],
+  });
+  assert.equal(laps[0].id, "1");
+});
+test("even count rounds half milliseconds up and preserves tied ranges", () => {
+  const laps = parseLaps("lap,S1,S2,S3\n1,1,1,1\n2,2,2,1.001");
+  assert.deepEqual(consistency(laps), {
+    median: 4001,
+    range: 2001,
+    spreads: [1000, 1000, 1],
+  });
+});
+test("one lap has zero variation", () => {
+  assert.deepEqual(consistency(parseLaps("lap,S1,S2\n1,12,10")), {
+    median: 22000,
+    range: 0,
+    spreads: [0, 0],
+  });
+});
 test("best lap differs from sum of minima", () => {
   const { best, ideal } = analyze(
     parseLaps("lap,S1,S2\n1,10.010,21\n2,10.2,20.000"),
