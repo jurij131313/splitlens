@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SplitLens · Sektorvergleich</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="logo">SplitLens</div>
+        <div class="tag" id="status">Demo</div>
+      </header>
+      <h1>Wo bleibt die Zeit?</h1>
+      <p>
+        Vergleiche deine Sektorzeiten mit einer anderen Runde oder mit deinen
+        besten Einzelsektoren.
+      </p>
+      <div class="actions">
+        <button id="open" class="file">CSV öffnen</button
+        ><input id="file" type="file" accept=".csv,.tsv,.txt" hidden /><button
+          id="edit"
+        >
+          Zeiten eingeben</button
+        ><button id="example">Demo laden</button
+        ><button id="save">Vergleich ↓ CSV</button>
+      </div>
+      <section class="card" hidden id="editor">
+        <h2>Runden eingeben</h2>
+        <p>
+          Eine Zeile pro Runde, 2 bis 12 Sektoren. Nutze Sekunden oder m:ss.mmm.
+          Verwende bei Dezimalkommas ein Semikolon als Trennzeichen.
+        </p>
+        <textarea
+          rows="7"
+          id="input"
+          aria-label="Runden als CSV"
+          spellcheck="false"
+        >
+lap,S1,S2,S3
+1,28.521,34.652,26.830
+2,28.190,34.995,26.610
+3,28.471,34.049,26.790
+4,28.100,34.230,26.520
+5,28.210,34.810,26.441
+6,28.039,34.470,26.590</textarea
+        ><button class="primary" id="load">Auswerten</button>
+      </section>
+      <p id="message" class="bad" role="alert"></p>
+      <div class="grid">
+        <section class="card">
+          <small>Schnellste Runde</small
+          ><strong class="accent" id="best"></strong><small id="bestN"></small>
+        </section>
+        <section class="card">
+          <small>Ideale Runde</small><strong id="ideal"></strong
+          ><small>Beste Einzelsektoren</small>
+        </section>
+        <section class="card">
+          <small>Potenzial</small><strong id="gain" class="good"></strong
+          ><small>Bestzeit minus Idealzeit</small>
+        </section>
+      </div>
+      <section class="card">
+        <div class="row">
+          <h2>Sektorvergleich</h2>
+          <div class="row">
+            <select id="lap" aria-label="Deine Runde"></select
+            >vs.<select id="ref" aria-label="Referenz"></select>
+          </div>
+        </div>
+        <p id="hint"></p>
+        <div class="scroll">
+          <svg
+            id="chart"
+            role="img"
+            aria-label="Zeitdifferenzen je Sektor in Sekunden"
+          ></svg>
+        </div>
+        <div class="row">
+          <small>← schneller &nbsp; / &nbsp; langsamer →</small
+          ><b id="total"></b>
+        </div>
+      </section>
+      <section class="card" style="margin-top: 14px">
+        <h2>Alle Runden</h2>
+        <p>
+          Grün markiert die jeweils schnellste Zeit. Die letzte Spalte zeigt den
+          Abstand zur Bestzeit.
+        </p>
+        <div class="scroll">
+          <table>
+            <thead id="head"></thead>
+            <tbody id="body"></tbody>
+          </table>
+        </div>
+      </section>
+      <footer>
+        SplitLens 1.0 · Lokale Auswertung · Die ideale Runde ist ein Rechenwert.
+      </footer>
+    </main>
+    <script src="model.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
